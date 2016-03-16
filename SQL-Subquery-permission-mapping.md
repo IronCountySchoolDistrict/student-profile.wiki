@@ -52,7 +52,7 @@ GROUP BY terms.yearid, pgfinalgrades.finalgradename
 ORDER BY finalgradename
 ```
 
-PowerSchool will prevent this query from being activated in a plugin because it cannot find the Oracle table `gpas`, or a column called `gpaScore` because PowerSchool assumes every table and column will be an existing table/column and doesn't account for aliases assigned to subqueries. Because of this oversight, you'll need to alias the tables and columns in your subquery to match one of the existing tables/columns in the Oracle database. To fix the query above, we should change `gpa` to one of PowerSchool's Oracle tables, and since `PGFinalGrades` is the only table queried in the subquery, I think that will work well. `Grade` is a field in the `PGFinalGrades` table, so aliasing the `gpaScore` column to `points` will work as well because it's a `PGFinalGrades` column that is not present in the `SELECT` statement.
+PowerSchool will prevent this query from being activated in a plugin because it cannot find the Oracle table `gpas`, or a column called `gpaScore` because PowerSchool assumes every table and column will be an existing table/column and doesn't account for aliases assigned to subqueries. Because of this oversight, you'll need to alias the tables and columns in your subquery to match one of the existing tables/columns in the Oracle database. To fix the query above, we should change `gpa` to one of PowerSchool's Oracle tables, and since `PGFinalGrades` is the only table queried in the subquery, I think that will work well. `points` is a field in the `PGFinalGrades` table, so aliasing the `gpaScore` column to `points` will work as well because it's a `PGFinalGrades` column that is not present in the `SELECT` statement.
 
 ```
 SELECT
